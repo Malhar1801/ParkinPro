@@ -1,6 +1,6 @@
 import os
 import numpy as np
-from features import extract_features
+from .features import extract_features
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 import pickle

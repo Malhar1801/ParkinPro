@@ -1,8 +1,10 @@
 import pickle
 import numpy as np
-from features import extract_features
+import os
+from .features import extract_features
 
-model = pickle.load(open("../models/model.pkl", "rb"))
+model_path = os.path.join(os.path.dirname(__file__), "../models/model.pkl")
+model = pickle.load(open(model_path, "rb"))
 
 def predict(file):
     features = extract_features(file)
