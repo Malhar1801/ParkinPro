@@ -11,6 +11,7 @@ def predict(file):
     features = features.reshape(1, -1)
 
     prediction = model.predict(features)
-    probability = model.predict_proba(features)
+    probability = model.predict_proba(features)[0]
+    confidence = float(probability[prediction[0]])
 
-    return prediction[0], probability
+    return prediction[0], confidence
